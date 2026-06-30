@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TaskPilot AI</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header>
+        <h1>TaskPilot AI</h1>
+        <p>Prioritize tasks, plan thoughtfully, and get productivity recommendations.</p>
+      </header>
+
+      <main>
+        <section class="card">
+          <h2>Task Prioritization</h2>
+          <form id="prioritize-form">
+            <label for="task-lines">Enter tasks (one per line):</label>
+            <textarea id="task-lines" rows="6" placeholder="Task name | priority | estimated minutes | deadline hours | energy"></textarea>
+            <label for="context">Context / Focus area:</label>
+            <input id="context" type="text" placeholder="Example: sprint planning, exam prep" />
+            <label for="deadline">Deadline:</label>
+            <input id="deadline" type="text" placeholder="Example: tomorrow, end of week" />
+            <label for="energy">Energy level:</label>
+            <select id="energy">
+              <option value="medium" selected>Medium</option>
+              <option value="high">High</option>
+              <option value="low">Low</option>
+            </select>
+            <button type="submit">Generate Priority</button>
+          </form>
+          <pre id="prioritize-result" class="result"></pre>
+        </section>
+
+        <section class="card half-grid">
+          <div>
+            <h2>Personalized Recommendations</h2>
+            <form id="recommendations-form">
+              <label for="recommendations-tasks">Tasks:</label>
+              <textarea id="recommendations-tasks" rows="4" placeholder="Enter current tasks"></textarea>
+              <label for="focus-areas">Focus areas:</label>
+              <input id="focus-areas" type="text" placeholder="Example: time blocking, deep work" />
+              <button type="submit">Get Recommendations</button>
+            </form>
+            <pre id="recommendations-result" class="result"></pre>
+          </div>
+
+          <div>
+            <h2>Reminder Builder</h2>
+            <form id="reminder-form">
+              <label for="reminder-task">Task:</label>
+              <input id="reminder-task" type="text" placeholder="Task to remember" />
+              <label for="reminder-when">When:</label>
+              <input id="reminder-when" type="text" placeholder="Today at 4 PM" />
+              <label for="reminder-location">Location:</label>
+              <input id="reminder-location" type="text" placeholder="Office, home, gym" />
+              <label for="reminder-motivation">Motivation:</label>
+              <input id="reminder-motivation" type="text" placeholder="Move the project forward" />
+              <button type="submit">Create Reminder</button>
+            </form>
+            <pre id="reminder-result" class="result"></pre>
+          </div>
+        </section>
+
+        <section class="card">
+          <h2>Habit Suggestions</h2>
+          <form id="habits-form">
+            <label for="habit-goals">Goals:</label>
+            <textarea id="habit-goals" rows="3" placeholder="Example: improve focus, build consistency"></textarea>
+            <label for="current-habits">Current habits:</label>
+            <textarea id="current-habits" rows="3" placeholder="Example: daily journaling, morning walk"></textarea>
+            <button type="submit">Suggest Habits</button>
+          </form>
+          <pre id="habits-result" class="result"></pre>
+        </section>
+      </main>
+    </div>
+    <script src="app.js"></script>
+  </body>
+</html>
